@@ -1,9 +1,5 @@
 using UnityEngine;
 using TMPro; // N'oubliez pas d'ajouter ceci pour TextMeshPro
-using UnityEngine.SceneManagement; // Pour recharger la scène
-#if UNITY_EDITOR
-using UnityEditor; // Pour quitter le mode Play dans l'éditeur
-#endif
 
 public class GameManager : MonoBehaviour
 {
@@ -71,22 +67,16 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
-        // Quitter le jeu avec la touche Echap
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-#if UNITY_EDITOR
-            EditorApplication.isPlaying = false;
-#else
-            Application.Quit();
-#endif
-        }
-
         // Si le jeu est terminé, vérifier la touche 'R' pour redémarrer
         if (isGameOver)
         {
             if (Input.GetKeyDown(KeyCode.R))
             {
-                RestartGame();
+                // Même comportement que le bouton RESTART du menu
+                if (MenuManager.Instance != null)
+                {
+                    MenuManager.Instance.RestartFromGameOver();
+                }
             }
             return; // Ne pas exécuter le reste de la logique de jeu si c'est Game Over
         }
@@ -114,7 +104,9 @@ public class GameManager : MonoBehaviour
         if (enemyPrefab != null)
         {
             float randomY = Random.Range(minYPosition, maxYPosition);
-            Instantiate(enemyPrefab, new Vector3(spawnXPosition, randomY, 0f), Quaternion.identity);
+            GameObject newEnemy = Instantiate(enemyPrefab, new Vector3(spawnXPosition, randomY, 0f), Quaternion.identity);
+            // Donne une inclinaison de départ aléatoire entre 0 et 360
+            newEnemy.transform.rotation = Quaternion.Euler(0, 0, Random.Range(0f, 360f));
         }
         else
         {
@@ -150,13 +142,7 @@ public class GameManager : MonoBehaviour
     {
         isGameStarted = true;
         isGameOver = false;
+        currentEnemySpawnInterval = initialEnemySpawnInterval;
         nextEnemySpawnTime = Time.time + currentEnemySpawnInterval;
-    }
-
-    // --- NOUVELLE MÉTHODE POUR REDÉMARRER LE JEU ---
-    void RestartGame()
-    {
-        // Recharger la scène actuelle
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }
