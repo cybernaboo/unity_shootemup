@@ -660,7 +660,28 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      SpriteSheetAsteroidExplosion_0: -4617235337397395700
+      SpriteSheetAsteroidExplosion_1: 4419447614163983569
+      SpriteSheetAsteroidExplosion_10: -3092121335272882717
+      SpriteSheetAsteroidExplosion_11: -2416351060768650890
+      SpriteSheetAsteroidExplosion_12: -343818577472298292
+      SpriteSheetAsteroidExplosion_13: -8435530339258353999
+      SpriteSheetAsteroidExplosion_14: -2892215527876421221
+      SpriteSheetAsteroidExplosion_15: 4255413733879349836
+      SpriteSheetAsteroidExplosion_16: 7760191370843436
+      SpriteSheetAsteroidExplosion_17: -5137937256066900200
+      SpriteSheetAsteroidExplosion_18: 786368139430210812
+      SpriteSheetAsteroidExplosion_19: 2114516915029538167
+      SpriteSheetAsteroidExplosion_2: -8930552662630286249
+      SpriteSheetAsteroidExplosion_20: -6920819058250672022
+      SpriteSheetAsteroidExplosion_3: -4393910639728273038
+      SpriteSheetAsteroidExplosion_4: -2742089415217116372
+      SpriteSheetAsteroidExplosion_5: 9172734046862280171
+      SpriteSheetAsteroidExplosion_6: -6870940359645781829
+      SpriteSheetAsteroidExplosion_7: -39955678201070290
+      SpriteSheetAsteroidExplosion_8: 5468446831981833025
+      SpriteSheetAsteroidExplosion_9: -2582588974505870416
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

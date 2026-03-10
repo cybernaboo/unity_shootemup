@@ -92,7 +92,7 @@ public class PlayerController : MonoBehaviour
         {
             // Fallback si pas de HeaderBar
             maxY = cameraHeight - 0.5f - spriteHalfHeight;
-            Debug.LogWarning("HeaderBar non assigné au PlayerController. Utilisation de valeur par défaut.");
+            Debug.Log("HeaderBar non assigné au PlayerController. Utilisation de valeur par défaut.");
         }
     }
 

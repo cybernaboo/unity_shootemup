@@ -8,17 +8,21 @@ public class HeaderBar : MonoBehaviour
     private float headerWorldHeight;
     private float headerWorldTop;
     private float playAreaTop;
+    private float cameraHeight;
 
     void Awake()
     {
         CalculateHeaderBounds();
+        Debug.Log($"Header Bar: Height={headerWorldHeight:F2}, PlayAreaTop={playAreaTop:F2}");
+        Debug.Log($"cameraHeight={cameraHeight:F2}, headerHeightPercent={headerHeightPercent}%");
+        Debug.Log($"headerworldtop={headerWorldTop:F2}");
     }
 
     private void CalculateHeaderBounds()
     {
         if (Camera.main == null) return;
 
-        float cameraHeight = Camera.main.orthographicSize * 2f;
+        cameraHeight = Camera.main.orthographicSize * 2f;
 
         // Calculer la hauteur de la barre en unités monde
         headerWorldHeight = cameraHeight * (headerHeightPercent / 100f);
@@ -26,8 +30,9 @@ public class HeaderBar : MonoBehaviour
         // Position du haut de l'écran et du haut de la zone de jeu
         headerWorldTop = Camera.main.orthographicSize;
         playAreaTop = headerWorldTop - headerWorldHeight;
-
-        Debug.Log($"Header Bar: Height={headerWorldHeight:F2}, PlayAreaTop={playAreaTop:F2}");
+        if (Application.isPlaying)
+        {
+        }
     }
 
     public float GetHeaderHeight()

@@ -8,7 +8,7 @@ using UnityEditor; // Pour quitter le mode Play dans l'éditeur
 public class GameManager : MonoBehaviour
 {
     public GameObject enemyPrefab;
-    public float initialEnemySpawnInterval = 2f;
+    //public float initialEnemySpawnInterval = 2f;
     public float minEnemySpawnInterval = 0.5f;
     public float spawnIntervalDecreaseRate = 0.05f;
     public float scrollSpeed = 1f;
@@ -23,6 +23,7 @@ public class GameManager : MonoBehaviour
     [Header("Enemy Spawn Bounds")]
     [SerializeField] private HeaderBar headerBar; // Référence à la barre d'entête
     [SerializeField] private float bottomBoundOffset = 0.5f;
+    [SerializeField] private float initialEnemySpawnInterval = 2f;
 
     // --- NOUVELLES VARIABLES POUR LE GAME OVER ---
     public TextMeshProUGUI gameOverText; // Référence à votre UI TextMeshPro
