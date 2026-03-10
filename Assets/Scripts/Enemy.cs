@@ -2,13 +2,7 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
-    [Header("Movement Settings")]
-    public float minSpeed = 2f;    // Vitesse lente
-    public float maxSpeed = 6f;    // Vitesse rapide
-    private float currentSpeed;     // La vitesse choisie pour cet astéroïde précis
-
     public float speed = 3f;
-    public float rotationSpeed = 100f; // Vitesse de la rotation
     public int health = 1;
     public float screenLeftBound = -10f;
 
@@ -16,16 +10,6 @@ public class Enemy : MonoBehaviour
 
     void Start()
     {
-        // 1. Définir une vitesse aléatoire unique pour cet ennemi
-        currentSpeed = Random.Range(minSpeed, maxSpeed);
-
-        // 2. Calculer la limite de destruction (dynamique selon l'écran)
-        float cameraHeight = Camera.main.orthographicSize;
-        float cameraWidth = cameraHeight * Camera.main.aspect;
-        screenLeftBound = -cameraWidth - 2f;
-
-        // 3. Incline l'astéroïde de 45 degrés au départ
-        //transform.rotation = Quaternion.Euler(0, 0, 45f);
         // Trouver le GameManager au démarrage
         gameManager = FindFirstObjectByType<GameManager>();
         if (gameManager == null)
@@ -36,16 +20,8 @@ public class Enemy : MonoBehaviour
 
     void Update()
     {
-        // 1. Mouvement vers la gauche
-        // Utiliser currentSpeed au lieu de la vitesse fixe
-        transform.Translate(Vector3.left * currentSpeed * Time.deltaTime, Space.World);
+        transform.Translate(Vector3.left * speed * Time.deltaTime);
 
-        // 2. Rotation sur l'axe Z (sens anti-horaire pour donner l'impression de rouler)
-        // 45 degrés * Time.deltaTime permet une rotation fluide
-        float rotationSpeed = currentSpeed * 20f; // Plus il va vite, plus il tourne vite
-        transform.Rotate(Vector3.forward * rotationSpeed * Time.deltaTime);
-
-        // 3. Destruction hors écran
         if (transform.position.x < screenLeftBound)
         {
             Destroy(gameObject);

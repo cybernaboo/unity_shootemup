@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro; // N'oubliez pas d'ajouter ceci pour TextMeshPro
+using UnityEngine.SceneManagement; // Pour recharger la scène
 
 public class GameManager : MonoBehaviour
 {
@@ -72,11 +73,7 @@ public class GameManager : MonoBehaviour
         {
             if (Input.GetKeyDown(KeyCode.R))
             {
-                // Même comportement que le bouton RESTART du menu
-                if (MenuManager.Instance != null)
-                {
-                    MenuManager.Instance.RestartFromGameOver();
-                }
+                RestartGame();
             }
             return; // Ne pas exécuter le reste de la logique de jeu si c'est Game Over
         }
@@ -104,9 +101,7 @@ public class GameManager : MonoBehaviour
         if (enemyPrefab != null)
         {
             float randomY = Random.Range(minYPosition, maxYPosition);
-            GameObject newEnemy = Instantiate(enemyPrefab, new Vector3(spawnXPosition, randomY, 0f), Quaternion.identity);
-            // Donne une inclinaison de départ aléatoire entre 0 et 360
-            newEnemy.transform.rotation = Quaternion.Euler(0, 0, Random.Range(0f, 360f));
+            Instantiate(enemyPrefab, new Vector3(spawnXPosition, randomY, 0f), Quaternion.identity);
         }
         else
         {
@@ -142,7 +137,13 @@ public class GameManager : MonoBehaviour
     {
         isGameStarted = true;
         isGameOver = false;
-        currentEnemySpawnInterval = initialEnemySpawnInterval;
         nextEnemySpawnTime = Time.time + currentEnemySpawnInterval;
+    }
+
+    // --- NOUVELLE MÉTHODE POUR REDÉMARRER LE JEU ---
+    void RestartGame()
+    {
+        // Recharger la scène actuelle
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }
