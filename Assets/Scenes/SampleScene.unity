@@ -627,15 +627,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyPrefab: {fileID: 4808947370716193618, guid: 4f1fd7541834c4aca867bea38237b168, type: 3}
-  initialEnemySpawnInterval: 2
   minEnemySpawnInterval: 0.5
   spawnIntervalDecreaseRate: 0.05
   scrollSpeed: 1
   spawnXPosition: 10
   minYPosition: -4
   maxYPosition: 4
-  headerBar: {fileID: 0}
+  headerBar: {fileID: 1326416857}
   bottomBoundOffset: 0.5
+  initialEnemySpawnInterval: 0.5
   gameOverText: {fileID: 2082269551}
 --- !u!4 &687089377
 Transform:
@@ -1013,7 +1013,7 @@ MonoBehaviour:
   bulletPrefab: {fileID: 3352862068383452931, guid: ace553cd22bae46f296c3de00b030bff, type: 3}
   firePoint: {fileID: 68435873}
   maxLives: 3
-  headerBar: {fileID: 0}
+  headerBar: {fileID: 1326416857}
   bottomBoundOffset: 0.5
   leftBoundOffset: 0.5
   rightBoundOffset: 0.5
